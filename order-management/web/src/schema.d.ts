@@ -25,9 +25,9 @@ export type introspection = {
   types: introspection_types;
 };
 
-import * as gqlTada from 'gql.tada';
+import * as gqlTada from 'domainql.tada';
 
-declare module 'gql.tada' {
+declare module 'domainql.tada' {
   interface setupSchema {
     introspection: introspection
   }

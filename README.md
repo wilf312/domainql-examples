@@ -25,8 +25,8 @@ cd domainql-examples/order-management
 
 | 実装 | 役割 |
 | --- | --- |
-| [domainql.tada](https://github.com/wilf312/domainql.tada) | Reactで使うクエリの型推論 |
+| [domainql.tada](https://www.npmjs.com/package/domainql.tada) | Reactで使うクエリの型推論 |
 | [async-domainql](https://github.com/wilf312/async-domainql) | Rustのスキーマ生成とクエリ実行 |
 | [domainql-kotlin](https://github.com/wilf312/domainql-kotlin) | Kotlinのスキーマ生成。実行時はサンプル内の変換処理を使用 |
 
-初回セットアップでは、このリポジトリと同じ親ディレクトリに不足しているフォークを取得します。検証に使用したコミットは [setup.sh](./order-management/setup.sh) に記載しています。
+初回セットアップでは、このリポジトリと同じ親ディレクトリに不足しているRust・Kotlinのフォークを取得します。検証に使用したコミットは [setup.sh](./order-management/setup.sh) に記載しています。

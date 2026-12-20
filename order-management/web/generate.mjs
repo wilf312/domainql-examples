@@ -1,11 +1,11 @@
 import { execFileSync } from "node:child_process";
 import { writeFile } from "node:fs/promises";
-import { createRequire } from "node:module";
 import assert from "node:assert/strict";
-const { loadFromSDL, minifyIntrospection, outputIntrospectionFile } =
-  createRequire(import.meta.url)(
-    "../../../domainql.tada/packages/internal/dist/gql-tada-internal.js",
-  );
+import {
+  loadFromSDL,
+  minifyIntrospection,
+  outputIntrospectionFile,
+} from "domainql.tada/internal";
 async function read(server, bin) {
   const file = new URL("./" + server + ".graphql", import.meta.url);
   await writeFile(file, execFileSync(bin, ["--sdl"]));

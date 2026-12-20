@@ -4,11 +4,11 @@ React 19 と domainql.tada で型付けした日本語クエリを、Rust と Ko
 
 ## 起動
 
-Git、JDK 17、Rust 1.99.1、Node.js 26、pnpm 12、npm、curl、Bash で動作確認しています。JDK は JAVA_HOME で指定できます。
+Git、JDK 17、Rust 1.99.1、Node.js 26、npm、curl、Bash で動作確認しています。JDK は JAVA_HOME で指定できます。
 
 ```sh
 cd domainql-examples/order-management
-./setup.sh   # 初回のみ。依存をインストールし、DomainQL の TypeScript 版をビルド
+./setup.sh   # 初回のみ。サーバーのフォークを取得し、npm ci で依存をインストール
 ./dev.sh
 ```
 
@@ -16,7 +16,9 @@ cd domainql-examples/order-management
 
 ポートが使用中なら `DOMAINQL_PORT=4410 ./dev.sh` で変更できます。APIはその次の2ポートを使います。テスト実行時も同じ環境変数を指定してください。
 
-setup.sh は domainql-examples と同じ親ディレクトリに async-domainql、domainql-kotlin、domainql.tada がなければコミットを指定して公開フォークから取得します。既存のチェックアウトは切り替えません。CJK 対応ブランチのコミットは setup.sh に記載しています。フォークの既定ブランチには未反映の場合があります。
+setup.sh は domainql-examples と同じ親ディレクトリに async-domainql、domainql-kotlin がなければコミットを指定して公開フォークから取得します。既存のチェックアウトは切り替えません。CJK 対応ブランチのコミットは setup.sh に記載しています。フォークの既定ブランチには未反映の場合があります。
+
+React と型生成には [domainql.tada@0.1.0](https://www.npmjs.com/package/domainql.tada/v/0.1.0) を使用します。TypeScript 版のローカルクローンは不要です。
 
 ## 試し方
 
