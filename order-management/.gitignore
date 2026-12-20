@@ -1,0 +1,8 @@
+rust/target/
+kotlin/.gradle/
+kotlin/.kotlin/
+kotlin/build/
+web/node_modules/
+web/test-results/
+web/dist/
+.DS_Store

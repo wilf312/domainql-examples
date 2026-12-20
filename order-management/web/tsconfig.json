@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    "paths": { "gql.tada": ["../../../domainql.tada/dist/gql-tada.d.ts"] }
+  },
+  "include": ["src"]
+}

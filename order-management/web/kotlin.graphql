@@ -1,0 +1,19 @@
+schema {
+  query: Query
+}
+
+type 注文 {
+  単価: Int!
+  商品: String!
+  地域: String!
+  数量: Int!
+  時刻: String!
+  状態: String!
+  番号: String!
+  種類: String!
+  顧客: String!
+}
+
+type Query {
+  注文一覧(検索: String!): [注文!]!
+}

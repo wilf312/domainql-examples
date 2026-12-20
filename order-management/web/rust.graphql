@@ -1,0 +1,27 @@
+type Query {
+	注文一覧(検索: String!): [注文!]!
+}
+
+type 注文 {
+	番号: String!
+	顧客: String!
+	商品: String!
+	数量: Int!
+	単価: Int!
+	状態: String!
+	地域: String!
+	時刻: String!
+	種類: String!
+}
+
+"""
+Directs the executor to include this field or fragment only when the `if` argument is true.
+"""
+directive @include(if: Boolean!) on FIELD | FRAGMENT_SPREAD | INLINE_FRAGMENT
+"""
+Directs the executor to skip this field or fragment when the `if` argument is true.
+"""
+directive @skip(if: Boolean!) on FIELD | FRAGMENT_SPREAD | INLINE_FRAGMENT
+schema {
+	query: Query
+}
