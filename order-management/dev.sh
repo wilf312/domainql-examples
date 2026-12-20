@@ -8,7 +8,7 @@ fi
 if ! cargo --version >/dev/null 2>&1 && [[ -d "$HOME/.rustup/toolchains/1.99.1-aarch64-apple-darwin/bin" ]]; then
   export PATH="$HOME/.rustup/toolchains/1.99.1-aarch64-apple-darwin/bin:$PATH"
 fi
-if [[ ! -x web/node_modules/.bin/vite || ! -f ../../domainql.tada/dist/gql-tada.mjs ]]; then
+if [[ ! -x web/node_modules/.bin/vite || ! -f web/node_modules/domainql.tada/package.json ]]; then
   echo 'Run ./setup.sh first.' >&2
   exit 1
 fi

@@ -1,4 +1,4 @@
-import { initGraphQLTada, type ResultOf, type VariablesOf } from "gql.tada";
+import { initGraphQLTada, type ResultOf, type VariablesOf } from "domainql.tada";
 import { print } from "@0no-co/graphql.web";
 import type { introspection } from "./schema";
 

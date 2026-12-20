@@ -14,11 +14,4 @@ checkout() {
 }
 checkout async-domainql a6e4f84bc6932dbf9d1a11545734c9e506d972c7
 checkout domainql-kotlin ba6b6b6680d6da388d77457525d098758b8d7379
-checkout domainql.tada 6552827e523085cd36ef0bfb78ba060421c7a4ab
-(
-  cd ../../domainql.tada
-  pnpm install --filter 'gql.tada...' --frozen-lockfile --ignore-scripts
-  pnpm --filter '@gql.tada/internal' run build
-  pnpm run build
-)
 (cd web && npm ci)
