@@ -30,3 +30,7 @@ cd domainql-examples/order-management
 | [domainql-kotlin](https://github.com/wilf312/domainql-kotlin) | Kotlinのスキーマ生成。実行時はサンプル内の変換処理を使用 |
 
 初回セットアップでは、このリポジトリと同じ親ディレクトリに不足しているRust・Kotlinのフォークを取得します。検証に使用したコミットは [setup.sh](./order-management/setup.sh) に記載しています。
+
+## [つむぎケア — 医療サービス利用者一覧](./healthcare-users/)
+
+利用者の検索、被保険者証情報の詳細確認、DomainQL実行ログを備えた静的Wasmデモです。 [公開デモ](https://domainql-healthcare.wilf.workers.dev/)
