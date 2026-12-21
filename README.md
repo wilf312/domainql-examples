@@ -8,6 +8,8 @@
 
 [![花暦の注文一覧と明細](./order-management/preview.png)](./order-management/)
 
+[ブラウザで実行するWasm版デモ](https://domainql-orders.wilf.workers.dev/) も利用できます。
+
 ### 起動方法
 
 [必要なツールとテスト手順](./order-management/README.md)を確認してから実行してください。
