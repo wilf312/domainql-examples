@@ -32,7 +32,19 @@ async function loadWasm(request: string): Promise<GraphQLResult> {
     wasm = undefined;
     throw error;
   });
-  return JSON.parse(await (await wasm).execute(request));
+  const module = await wasm;
+  const started = performance.now();
+  console.log("[DomainQL Wasm] Request", JSON.parse(request));
+  try {
+    const response = JSON.parse(await module.execute(request)) as GraphQLResult;
+    console.log("[DomainQL Wasm] Response", response, {
+      durationMs: performance.now() - started,
+    });
+    return response;
+  } catch (error) {
+    console.error("[DomainQL Wasm] Execution error", error);
+    throw error;
+  }
 }
 export async function load(
   server: Server,
