@@ -1,0 +1,39 @@
+type Query {
+	利用者一覧(検索: String!): [利用者!]!
+	利用者詳細(利用者番号: String!): 利用者
+}
+
+type 利用者 {
+	利用者番号: String!
+	氏名: String!
+	フリガナ: String!
+	生年月日: String!
+	最終利用日: String!
+	被保険者証: 被保険者証!
+}
+
+type 被保険者証 {
+	保険者名称: String!
+	保険者番号: String!
+	記号: String!
+	番号: String!
+	枝番: String!
+	区分: String!
+	資格取得日: String!
+	有効期限: String
+	確認日: String
+	確認状態: String!
+	確認方法: String!
+}
+
+"""
+Directs the executor to include this field or fragment only when the `if` argument is true.
+"""
+directive @include(if: Boolean!) on FIELD | FRAGMENT_SPREAD | INLINE_FRAGMENT
+"""
+Directs the executor to skip this field or fragment when the `if` argument is true.
+"""
+directive @skip(if: Boolean!) on FIELD | FRAGMENT_SPREAD | INLINE_FRAGMENT
+schema {
+	query: Query
+}
