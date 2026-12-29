@@ -45,6 +45,25 @@ jobs:
       - name: Build both APIs, compare generated types and test React
         working-directory: order-management/web
         run: npm test
+      - name: Build static Wasm demo
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo install wasm-bindgen-cli --version 0.2.130 --locked
+          ./build-wasm.sh
+      - name: Test static Wasm without GraphQL API
+        working-directory: order-management/web
+        env:
+          DOMAINQL_WASM_URL: http://127.0.0.1:4610
+        run: |
+          npm exec vite preview -- --host 127.0.0.1 --port 4610 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl -fs "$DOMAINQL_WASM_URL/" >/dev/null; then break; fi
+            if [[ "$attempt" == 30 ]]; then exit 1; fi
+            sleep 1
+          done
+          npm test -- wasm.spec.ts
       - name: Save browser diagnostics on failure
         if: failure()
         uses: actions/upload-artifact@v6

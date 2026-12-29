@@ -6,3 +6,6 @@ web/node_modules/
 web/test-results/
 web/dist/
 .DS_Store
+
+web/public/wasm/
+web/.wrangler/

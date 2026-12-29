@@ -13,7 +13,7 @@ import {
   Copy,
   RefreshCw,
 } from "lucide-react";
-import { load, query, type Order, type Server } from "./orders";
+import { load, query, staticMode, type Order, type Server } from "./orders";
 import { Crest, Sweet } from "./Sweet";
 import "./styles.css";
 
@@ -24,7 +24,7 @@ function Badge({ state }: { state: string }) {
   return <span className={"badge b" + tabs.indexOf(state)}>{state}</span>;
 }
 function App() {
-  const [server, setServer] = useState<Server>("Rust");
+  const [server, setServer] = useState<Server>(staticMode ? "Wasm" : "Rust");
   const [text, setText] = useState("");
   const [status, setStatus] = useState(tabs[0]);
   const [selected, select] = useState("");
@@ -85,7 +85,7 @@ function App() {
               接続先
             </small>
             <div className="toggle">
-              {(["Rust", "Kotlin"] as const).map((s) => (
+              {(staticMode ? (["Wasm"] as const) : (["Rust", "Kotlin"] as const)).map((s) => (
                 <button
                   key={s}
                   aria-pressed={server === s}
@@ -300,12 +300,12 @@ function App() {
           <a
             href={
               "https://github.com/wilf312/" +
-              (server === "Rust" ? "async-domainql" : "domainql-kotlin")
+              (server === "Kotlin" ? "domainql-kotlin" : "async-domainql")
             }
             target="_blank"
             rel="noreferrer"
           >
-            {server} サーバー
+            {server === "Wasm" ? "Rust · WebAssembly" : server + " サーバー"}
             <ArrowUpRight size={14} />
           </a>
         </footer>
@@ -318,7 +318,7 @@ function App() {
           </button>
         </div>
         <div className="line">
-          <code>POST /{server.toLowerCase()}/graphql</code>
+          <code>{server === "Wasm" ? "Wasm execute()" : "POST /" + server.toLowerCase() + "/graphql"}</code>
           <button
             onClick={async () => {
               await navigator.clipboard.writeText(query);

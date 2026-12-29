@@ -53,3 +53,28 @@ PW_CHANNEL=chrome npm test
 ```
 
 PC 幅とスマホ幅で、検索・ページ送り・明細・接続先の切り替え・クエリ表示・空結果からの復帰を確認します。
+
+## Wasm版（静的サイト）
+
+[公開デモ](https://domainql-orders.wilf.workers.dev/)
+
+Rustのスキーマと注文データをブラウザで実行するデモです。Reactはnpm版のdomainql.tadaでクエリを型付けし、wasm-bindgen経由で実行します。WasmモードではAPIサーバーは不要です。注文データは公開されるサンプルデータです。
+
+```sh
+# 初回セットアップ後、RustのWasmターゲットとCLIを追加
+rustup target add wasm32-unknown-unknown
+cargo install wasm-bindgen-cli --version 0.2.130 --locked
+./build-wasm.sh
+
+# ローカルプレビュー
+cd web
+npm exec vite preview -- --host 127.0.0.1 --port 4610
+
+# 別ターミナルで検証
+DOMAINQL_WASM_URL=http://127.0.0.1:4610 npm test -- wasm.spec.ts
+
+# Cloudflare Workers Static Assetsへ公開
+npx wrangler@4.176.0 deploy
+```
+
+公開設定は `web/wrangler.jsonc` にあります。Wasm版のビルド結果は `web/dist` です。通常のRust・Kotlin API切り替え版は `./dev.sh` で起動します。
